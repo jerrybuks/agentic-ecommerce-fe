@@ -38,3 +38,6 @@ jobs:
           # Only one is ever passed, so the action never sees both.
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_code_oauth_token: ${{ secrets.ANTHROPIC_API_KEY == '' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          # Let Claude open pull requests itself (e.g. "@claude fix this and open a PR").
+          claude_args: |
+            --allowedTools "Bash(gh pr create:*),Bash(gh pr view:*)"
